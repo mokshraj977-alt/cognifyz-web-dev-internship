@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery & Slideshow</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background: #fafafa;
+    }
+    h2 {
+      margin: 24px 0 12px;
+    }
+    .gallery {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .thumb-box {
+      width: 220px;
+      height: 150px;
+      overflow: hidden;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+    .thumb-box.enlarged {
+      width: 440px;
+      height: 290px;
+    }
+
+    .slideshow {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      height: 340px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #000;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      animation: fadeSlide 9s infinite;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slide:nth-child(2) {
+      animation-delay: 3s;
+    }
+    .slide:nth-child(3) {
+      animation-delay: 6s;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      30% { opacity: 1; }
+      40% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h2>Clickable Image Gallery</h2>
+  <div class="gallery" id="gallery">
+    <div class="thumb-box">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=700" alt="Mountain lake" />
+    </div>
+    <div class="thumb-box">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=700" alt="Valley view" />
+    </div>
+    <div class="thumb-box">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700" alt="Scenic road" />
+    </div>
+  </div>
+
+  <h2>Automatic Slideshow</h2>
+  <div class="slideshow">
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800" alt="Slide 1" />
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800" alt="Slide 2" />
+    </div>
+    <div class="slide">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800" alt="Slide 3" />
+    </div>
+  </div>
+
+  <script>
+    const boxes = document.querySelectorAll(".thumb-box");
+    boxes.forEach((box) => {
+      box.addEventListener("click", () => {
+        const isBig = box.classList.contains("enlarged");
+        boxes.forEach((b) => b.classList.remove("enlarged"));
+        if (!isBig) {
+          box.classList.add("enlarged");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

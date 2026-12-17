@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Simple Page</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #f7f8fa;
+      color: #222;
+    }
+    nav {
+      background-color: #1f2937;
+      padding: 14px 24px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 720px;
+      margin: 32px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 6px;
+    }
+    h1 {
+      margin-bottom: 12px;
+      font-size: 28px;
+    }
+    p {
+      margin-bottom: 16px;
+      color: #444;
+    }
+    img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+    }
+    input[type="email"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 18px;
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container" id="home">
+    <h1>Welcome to My Webpage</h1>
+    <p>
+      This is a basic webpage created with HTML and CSS for my internship task.
+      Below is a sample image and a quick form to stay updated.
+    </p>
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" alt="Laptop workspace" />
+
+    <form id="subForm">
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("subForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Form submitted!");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

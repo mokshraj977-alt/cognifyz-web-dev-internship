@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Nav & Layout</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #222;
+    }
+    header {
+      background: #111827;
+      color: #fff;
+      padding: 14px 20px;
+      position: relative;
+    }
+    .nav-bar {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+    }
+    #menu-toggle {
+      display: none;
+    }
+    .hamburger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cards {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        background: #1f2937;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 16px 20px;
+      }
+      #menu-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-bar">
+      <div class="brand">SiteLogo</div>
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="hamburger">&#9776;</label>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <h3>Section One</h3>
+      <p>Adapts to desktop, tablet, and mobile screens cleanly.</p>
+    </div>
+    <div class="card">
+      <h3>Section Two</h3>
+      <p>Uses CSS media queries for layout adjustments.</p>
+    </div>
+    <div class="card">
+      <h3>Section Three</h3>
+      <p>Hamburger menu appears automatically on small screens.</p>
+    </div>
+  </section>
+</body>
+</html>
